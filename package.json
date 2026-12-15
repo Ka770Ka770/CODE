@@ -1,0 +1,68 @@
+{
+  "name": "chinese-char-checker",
+  "displayName": "Chinese Char Checker",
+  "description": "检测代码中的中文字符和全角标点并提示改为半角",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": ">=1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*",
+    "onLanguage:*",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Chinese Char Checker",
+      "properties": {
+        "chineseChecker.checkComments": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否检查注释中的中文字符"
+        },
+        "chineseChecker.checkStrings": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否检查字符串中的全角标点"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "chineseChecker.fixAll",
+        "title": "Chinese Checker: 全文替换全角标点"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "chineseChecker.fixAll",
+        "key": "ctrl+alt+.",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.0.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^7.0.0"
+  }
+}
